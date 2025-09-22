@@ -1,0 +1,7 @@
+{
+  "homepage": "https://<2300030144>.github.io/<CICD-frontendproject>",
+  "dependencies": {
+    "bootstrap": "^5.3.6",
+    "react-router-dom": "^7.6.0"
+  }
+}
