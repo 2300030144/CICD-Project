@@ -1,4 +1,0 @@
-{
-    "appService.defaultWebAppToDeploy": "/subscriptions/0c9214a0-c4cc-4025-a1b0-8558ff558808/resourceGroups/appsvc_linux_centralindia/providers/Microsoft.Web/sites/frontend-echosofheart",
-    "appService.deploySubpath": "art"
-}
