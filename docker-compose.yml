@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 version: '3.8'
 
 services:
@@ -49,3 +50,23 @@ services:
 
 volumes:
   mysql_data:
+=======
+version: "3.8"
+
+services:
+  backend:
+    build: ./backend   # path to Spring Boot project
+    container_name: backend
+    ports:
+      - "8080:8080"
+
+  frontend:
+    build: ./frontend  # path to React project
+    container_name: frontend
+    ports:
+      - "3000:80"
+    environment:
+      - REACT_APP_API_URL=http://localhost:8080
+    depends_on:
+      - backend
+>>>>>>> 75a4140bc6e71c3098104b466bb0a16b52bb15ed
