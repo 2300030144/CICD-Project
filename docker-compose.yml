@@ -1,0 +1,51 @@
+version: '3.8'
+
+services:
+  # 1️⃣ Database Service (MySQL 8.0)
+  mysql_db:
+    image: mysql/mysql-server:8.0
+    container_name: mysql_echo_db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: Nissy@2006
+      MYSQL_DATABASE: echo
+    ports:
+      - "3306:3306"
+    command: --default-authentication-plugin=mysql_native_password --bind-address=0.0.0.0
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p$$MYSQL_ROOT_PASSWORD"]
+      interval: 5s
+      timeout: 10s
+      retries: 5
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+  # 2️⃣ Spring Boot Backend
+  echo_app:
+    build:
+      context: ./backend/echo
+      dockerfile: Dockerfile
+    container_name: spring_echo_backend
+    ports:
+      - "8089:8089"  # Maps Spring Boot external port to internal port
+    depends_on:
+      mysql_db:
+        condition: service_healthy
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql_db:3306/echo?allowPublicKeyRetrieval=true&useSSL=false
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: Nissy@2006
+
+  # 3️⃣ Frontend (React served by Nginx)
+  frontend_app:
+    build:
+      context: ./frontend/art
+      dockerfile: Dockerfile
+    container_name: react_echo_frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - echo_app
+
+volumes:
+  mysql_data:
